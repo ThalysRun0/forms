@@ -1,0 +1,13 @@
+{
+    "formulaireA": {
+        "template": "formulaireA.odt",
+        "fields": {
+            "nom": {"type": "str", "required": true},
+            "age": {"type": "int", "required": true},
+            "email": {"type": "str", "required": true, "validation": "email"},
+            "date_naissance": {"type": "date"},
+            "commentaire": {"type": "str", "category": "wide"},
+            "grade": {"type": "select", "choices": ["A", "B", "C"]}
+        }
+    }
+}
