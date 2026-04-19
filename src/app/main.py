@@ -16,7 +16,7 @@ settings = st.Page("settings.py", title="Settings", icon=":material/thumb_up:")
 forms = [
     st.Page(
             create_form_page(name, definition),
-            title=name,
+            title=definition.get("name", name),
             url_path=slugify(f"form_{name}")
         )
     for name, definition in FORMS.items()

@@ -1,13 +1,18 @@
 {
     "formulaireA": {
-        "template": "formulaireA.odt",
+        "name": "Formulaire A", 
+        "title": "Modèle de publipostage", 
+        "template": "formulaireA.odt", 
         "fields": {
-            "nom": {"type": "str", "required": true},
-            "age": {"type": "int", "required": true},
-            "email": {"type": "str", "required": true, "validation": "email"},
-            "date_naissance": {"type": "date"},
-            "commentaire": {"type": "str", "category": "wide"},
-            "grade": {"type": "select", "choices": ["A", "B", "C"]}
+            "nom": {"type": "str", "required": true}, 
+            "age": {"type": "number", "required": true}, 
+            "email": {"type": "str", "required": true, "validation": "email"}, 
+            "date_naissance": {"type": "date"}, 
+            "commentaire": {"type": "str", "category": "wide"}, 
+            "grade": {"type": "select", "choices": ["A", "B", "C"]}, 
+            "grade_dis": {"label": "disabled Fields", "type": "select", "disabled": true, 
+                "source": {"type": "csv", "file": "config/datas/grades.csv", "column": "grade"}
+            }
         }
     }
 }
