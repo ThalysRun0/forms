@@ -1,6 +1,6 @@
-grade,level
-A,1
-A,2
-B,3
-B,4
-C,0
+categorie,grade,level
+agent1,A,1
+agent2,A,2
+agent3,B,3
+agent4,B,4
+agent5,C,0

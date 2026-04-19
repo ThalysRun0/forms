@@ -22,19 +22,15 @@ def load_all_forms() -> dict:
     return _out
 
 
-def load_choices(source_def, current_inputs=None):
+def load_choices(form_name: str, source_def, current_inputs=None):
     datas = load_csv(source_def["file"])
     column = source_def["column"]
-
     # filtre dépendant
-    if "filter_by" in source_def and current_inputs:
-        ref_field = source_def["filter_by"]["field"]
-        ref_value = current_inputs.get(ref_field)
-
-        datas = [
-            row for row in datas
-            if row.get(ref_field) == str(ref_value)
-        ]
+    if "depends" in source_def and current_inputs:
+        ref_field_form = f"{form_name}.{source_def["depends"]["field"]}"
+        ref_field_source = source_def["depends"]["field"]
+        ref_value = current_inputs.get(ref_field_form)
+        datas = [row for row in datas if row.get(ref_field_source) == str(ref_value)]
 
     values = [row[column] for row in datas if column in row]
 

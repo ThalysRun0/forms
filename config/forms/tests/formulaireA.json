@@ -9,10 +9,14 @@
             "email": {"type": "str", "required": true, "validation": "email"}, 
             "date_naissance": {"type": "date"}, 
             "commentaire": {"type": "str", "category": "wide"}, 
-            "grade": {"type": "select", "choices": ["A", "B", "C"]}, 
-            "grade_dis": {"label": "disabled Fields", "type": "select", "disabled": true, 
-                "source": {"type": "csv", "file": "config/datas/grades.csv", "column": "grade"}
-            }
+            "categorie": {"label": "Catégorie", "type": "select", "required": true, 
+                "source": {"type": "csv", "file": "config/datas/grades.csv", "column": "categorie"}}, 
+            "grade": {"label": "Cadre d'emploi", "type": "select", "disabled": true, 
+                "source": {"type": "csv", "file": "config/datas/grades.csv", "column": "grade", 
+                    "depends": {"field": "categorie"}}}, 
+            "level": {"label": "Niveau", "type": "select", "disabled": true, 
+                "source": {"type": "csv", "file": "config/datas/grades.csv", "column": "level", 
+                    "depends": {"field": "grade"}}}
         }
     }
 }

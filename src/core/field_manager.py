@@ -44,8 +44,8 @@ class FieldManager:
     # Dépendances
     # -------------------------
     def handle_dependencies(self, field, rules):
-        if "source" in rules and "filter_by" in rules["source"]:
-            parent = rules["source"]["filter_by"]["field"]
+        if "source" in rules and "depends" in rules["source"]:
+            parent = rules["source"]["depends"]["field"]
             parent_key = self._key(parent)
 
             current_parent = self.state.get(parent_key)
@@ -73,7 +73,7 @@ class FieldManager:
             return rules["choices"]
 
         if "source" in rules:
-            return load_choices(rules["source"], self.state)
+            return load_choices(self.form_name, rules["source"], self.state)
 
         return []
 
@@ -113,7 +113,6 @@ class FieldManager:
             field_default: Any = rules.get("default", None)
             field_disabled: bool = rules.get("disabled", False)
             field_value = self.state.get(key, field_default)
-            # print(f"{key} == {field_value}")
 
             # sécurisation valeur
             if choices and self.state[key] not in choices:
